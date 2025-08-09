@@ -1,0 +1,6 @@
+*** Test Cases ***,${username} ,${password}
+Validate Login with invalid username,dashed,learning
+Validate Login with invalid password,rahulshettyacademy,ploudfg
+Validate Login with special characters,!@@*,learning
+,123,1234
+,123,123

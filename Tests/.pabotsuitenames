@@ -1,0 +1,7 @@
+datasources:9284344ffd549fbabc35b1139684c0a27c0c73ec
+commandlineoptions:65f95c924ba97541f47949701c4e3c51192a5b43
+suitesfrom:no-suites-from-option
+file:40aadabb411d0219aad34262203f926055a6c608
+--test Multilogin.Validate Login with invalid username
+--test Multilogin.Validate Login with invalid password
+--test Multilogin.Validate Login with special characters

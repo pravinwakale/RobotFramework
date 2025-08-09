@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.0 (Python 3.12.3 on win32)" generated="2024-08-29T13:42:40.954456" rpa="false" schemaversion="5">
+<suite id="s1" name="Multilogin" source="C:\Users\Pravin Wakle\PycharmProjects\RobotFramework2.0\Tests\Multilogin.robot">
+<test id="s1-t1" name="Validate Login with special characters" line="14">
+<kw name="Launch the browser and navigate to url" owner="Base" type="SETUP">
+<kw name="Create Webdriver" owner="SeleniumLibrary">
+<msg time="2024-08-29T13:42:41.218591" level="INFO">Creating an instance of the Chrome WebDriver.</msg>
+<arg>Chrome</arg>
+<arg>executable_path=/Users/drivers/chromedriver</arg>
+<doc>Creates an instance of Selenium WebDriver.</doc>
+<status status="PASS" start="2024-08-29T13:42:41.218591" elapsed="1.711888"/>
+</kw>
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2024-08-29T13:42:42.931477" level="INFO">Opening url 'https://rahulshettyacademy.com/loginpagePractise/'</msg>
+<arg>${url}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2024-08-29T13:42:42.930479" elapsed="0.479497"/>
+</kw>
+<status status="PASS" start="2024-08-29T13:42:41.216591" elapsed="2.194383"/>
+</kw>
+<kw name="Validate UnSuccessful Login">
+<kw name="Enter credentials" owner="LandingPage">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2024-08-29T13:42:43.413296" level="INFO">Typing text '!@@*' into text field 'id=username'.</msg>
+<arg>id=username</arg>
+<arg>${username}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2024-08-29T13:42:43.413296" elapsed="0.270819"/>
+</kw>
+<kw name="Input Password" owner="SeleniumLibrary">
+<msg time="2024-08-29T13:42:43.686118" level="INFO">Typing password into text field 'id=password'.</msg>
+<msg time="2024-08-29T13:42:43.782818" level="INFO">Temporally setting log level to: NONE</msg>
+<arg>id=password</arg>
+<arg>${password}</arg>
+<doc>Types the given password into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2024-08-29T13:42:43.685117" elapsed="0.183039"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2024-08-29T13:42:43.868156" level="INFO">Clicking button 'id=signInBtn'.</msg>
+<arg>id=signInBtn</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2024-08-29T13:42:43.868156" elapsed="0.099473"/>
+</kw>
+<arg>${user_name}</arg>
+<arg>${invalid_password}</arg>
+<status status="PASS" start="2024-08-29T13:42:43.412284" elapsed="0.555345"/>
+</kw>
+<kw name="Wait Until Element Is Visible in the page" owner="LandingPage">
+<kw name="Wait Until element passed Is located in the page" owner="Base">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${page_locator}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2024-08-29T13:42:43.970631" elapsed="2.117736"/>
+</kw>
+<arg>${login_error_message}</arg>
+<status status="PASS" start="2024-08-29T13:42:43.969629" elapsed="2.118738"/>
+</kw>
+<status status="PASS" start="2024-08-29T13:42:43.968630" elapsed="2.119737"/>
+</kw>
+<kw name="Verify the error message is correct" owner="LandingPage">
+<kw name="Get Text" owner="SeleniumLibrary">
+<msg time="2024-08-29T13:42:46.125084" level="INFO">${Result} = Incorrect username/password.</msg>
+<var>${Result}</var>
+<arg>${login_error_message}</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="PASS" start="2024-08-29T13:42:46.089382" elapsed="0.035702"/>
+</kw>
+<kw name="Should Be Equal As Strings" owner="BuiltIn">
+<arg>${Result}</arg>
+<arg>Incorrect username/password.</arg>
+<doc>Fails if objects are unequal after converting them to strings.</doc>
+<status status="PASS" start="2024-08-29T13:42:46.126099" elapsed="0.000000"/>
+</kw>
+<status status="PASS" start="2024-08-29T13:42:46.089382" elapsed="0.036717"/>
+</kw>
+<arg>!@@*</arg>
+<arg>learning</arg>
+<status status="PASS" start="2024-08-29T13:42:43.410974" elapsed="2.716122"/>
+</kw>
+<status status="PASS" start="2024-08-29T13:42:41.216591" elapsed="4.910505"/>
+</test>
+<doc>To validate the Login form</doc>
+<status status="PASS" start="2024-08-29T13:42:40.979959" elapsed="5.148138"/>
+</suite>
+<statistics>
+<total>
+<stat pass="1" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat pass="1" fail="0" skip="0" id="s1" name="Multilogin">Multilogin</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>

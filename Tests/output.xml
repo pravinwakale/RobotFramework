@@ -1,0 +1,1450 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.0 (Python 3.12.3 on win32)" generated="2024-09-11T22:14:57.184359" rpa="false" schemaversion="5">
+<suite id="s1" name="Tests" source="C:\Users\Pravin Wakle\PycharmProjects\RobotFramework2.0\tests">
+<suite id="s1-s1" name="Api" source="C:\Users\Pravin Wakle\PycharmProjects\RobotFramework2.0\tests\api.robot">
+<test id="s1-s1-t1" name="Play around Dictionary" line="11">
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2024-09-11T22:14:57.758039" level="INFO">&amp;{data} = { name=pravin | course=robot | email=pravin@gmail.com }</msg>
+<var>&amp;{data}</var>
+<arg>name=pravin</arg>
+<arg>course=robot</arg>
+<arg>email=pravin@gmail.com</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2024-09-11T22:14:57.758039" elapsed="0.000000"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2024-09-11T22:14:57.758039" level="INFO">{'name': 'pravin', 'course': 'robot', 'email': 'pravin@gmail.com'}</msg>
+<arg>${data}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2024-09-11T22:14:57.758039" elapsed="0.000000"/>
+</kw>
+<kw name="Dictionary Should Contain Key" owner="Collections">
+<msg time="2024-09-11T22:14:57.758039" level="INFO">False</msg>
+<arg>${data}</arg>
+<arg>name</arg>
+<doc>Fails if ``key`` is not found from ``dictionary``.</doc>
+<status status="PASS" start="2024-09-11T22:14:57.758039" elapsed="0.000000"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2024-09-11T22:14:57.758039" level="INFO">pravin</msg>
+<arg>${data}[name]</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2024-09-11T22:14:57.758039" elapsed="0.000000"/>
+</kw>
+<kw name="Get From Dictionary" owner="Collections">
+<msg time="2024-09-11T22:14:57.758039" level="INFO">${email} = pravin@gmail.com</msg>
+<var>${email}</var>
+<arg>${data}</arg>
+<arg>email</arg>
+<doc>Returns a value from the given ``dictionary`` based on the given ``key``.</doc>
+<status status="PASS" start="2024-09-11T22:14:57.758039" elapsed="0.000000"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2024-09-11T22:14:57.758039" level="INFO">pravin@gmail.com</msg>
+<arg>${email}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2024-09-11T22:14:57.758039" elapsed="0.000000"/>
+</kw>
+<tag>API</tag>
+<status status="PASS" start="2024-09-11T22:14:57.758039" elapsed="0.000000"/>
+</test>
+<test id="s1-s1-t2" name="Add Book into library database" line="20">
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2024-09-11T22:14:57.758039" level="INFO">&amp;{req_body} = { name=RobotFramework | isbn=1361 | aisle=11132 | author=John foe }</msg>
+<var>&amp;{req_body}</var>
+<arg>name=${book_name}</arg>
+<arg>isbn=1361</arg>
+<arg>aisle=11132</arg>
+<arg>author=John foe</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2024-09-11T22:14:57.758039" elapsed="0.000000"/>
+</kw>
+<kw name="POST" owner="RequestsLibrary">
+<msg time="2024-09-11T22:14:57.836922" level="INFO">POST Request : url=http://216.10.245.166/Library/Addbook.php 
+ path_url=/Library/Addbook.php 
+ headers={'User-Agent': 'python-requests/2.32.3', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Content-Length': '82', 'Content-Type': 'application/json'} 
+ body=b'{"name": "RobotFramework", "isbn": "1361", "aisle": "11132", "author": "John foe"}' 
+ </msg>
+<msg time="2024-09-11T22:14:57.836922" level="INFO">POST Response : url=http://216.10.245.166/Library/Addbook.php 
+ status=200, reason=OK 
+ headers={'Date': 'Wed, 11 Sep 2024 16:44:58 GMT', 'Server': 'Apache', 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'POST', 'Access-Control-Max-Age': '3600', 'Access-Control-Allow-Headers': 'Content-Type, Access-Control-Allow-Headers, Authorization, X-Requested-With', 'Keep-Alive': 'timeout=5, max=100', 'Connection': 'Keep-Alive', 'Transfer-Encoding': 'chunked', 'Content-Type': 'application/json;charset=UTF-8'} 
+ body={"Msg":"successfully added","ID":"136111132"} 
+ </msg>
+<msg time="2024-09-11T22:14:57.836922" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<var>${response}</var>
+<arg>${base_url}/Library/Addbook.php</arg>
+<arg>json=&amp;{req_body}</arg>
+<arg>expected_status=200</arg>
+<doc>Sends a POST request.</doc>
+<status status="PASS" start="2024-09-11T22:14:57.758039" elapsed="0.078883"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2024-09-11T22:14:57.836922" level="INFO">{'Msg': 'successfully added', 'ID': '136111132'}</msg>
+<arg>${response.json()}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2024-09-11T22:14:57.836922" elapsed="0.000000"/>
+</kw>
+<kw name="Dictionary Should Contain Key" owner="Collections">
+<msg time="2024-09-11T22:14:57.836922" level="INFO">False</msg>
+<arg>${response.json()}</arg>
+<arg>ID</arg>
+<doc>Fails if ``key`` is not found from ``dictionary``.</doc>
+<status status="PASS" start="2024-09-11T22:14:57.836922" elapsed="0.003007"/>
+</kw>
+<kw name="Get From Dictionary" owner="Collections">
+<msg time="2024-09-11T22:14:57.839929" level="INFO">${book_id} = 136111132</msg>
+<var>${book_id}</var>
+<arg>${response.json()}</arg>
+<arg>ID</arg>
+<doc>Returns a value from the given ``dictionary`` based on the given ``key``.</doc>
+<status status="PASS" start="2024-09-11T22:14:57.839929" elapsed="0.000000"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2024-09-11T22:14:57.839929" level="INFO">136111132</msg>
+<arg>${book_id}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2024-09-11T22:14:57.839929" elapsed="0.000000"/>
+</kw>
+<kw name="Set Global Variable" owner="BuiltIn">
+<msg time="2024-09-11T22:14:57.839929" level="INFO">${book_id} = 136111132</msg>
+<arg>${book_id}</arg>
+<doc>Makes a variable available globally in all tests and suites.</doc>
+<status status="PASS" start="2024-09-11T22:14:57.839929" elapsed="0.000000"/>
+</kw>
+<kw name="Should Be Equal As Strings" owner="BuiltIn">
+<arg>successfully added</arg>
+<arg>${response.json()}[Msg]</arg>
+<doc>Fails if objects are unequal after converting them to strings.</doc>
+<status status="PASS" start="2024-09-11T22:14:57.839929" elapsed="0.000000"/>
+</kw>
+<kw name="Status Should Be" owner="RequestsLibrary">
+<arg>200</arg>
+<arg>${response}</arg>
+<doc>Fails if response status code is different than the expected.</doc>
+<status status="PASS" start="2024-09-11T22:14:57.839929" elapsed="0.000000"/>
+</kw>
+<tag>API</tag>
+<status status="PASS" start="2024-09-11T22:14:57.758039" elapsed="0.081890"/>
+</test>
+<test id="s1-s1-t3" name="Get the created book the details" line="32">
+<kw name="GET" owner="RequestsLibrary">
+<msg time="2024-09-11T22:14:57.884750" level="INFO">GET Request : url=http://216.10.245.166/Library/GetBook.php?ID=136111132 
+ path_url=/Library/GetBook.php?ID=136111132 
+ headers={'User-Agent': 'python-requests/2.32.3', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive'} 
+ body=None 
+ </msg>
+<msg time="2024-09-11T22:14:57.884750" level="INFO">GET Response : url=http://216.10.245.166/Library/GetBook.php?ID=136111132 
+ status=200, reason=OK 
+ headers={'Date': 'Wed, 11 Sep 2024 16:44:58 GMT', 'Server': 'Apache', 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'POST', 'Access-Control-Max-Age': '3600', 'Access-Control-Allow-Headers': 'Content-Type, Access-Control-Allow-Headers, Authorization, X-Requested-With', 'Keep-Alive': 'timeout=5, max=100', 'Connection': 'Keep-Alive', 'Transfer-Encoding': 'chunked', 'Content-Type': 'application/json;charset=UTF-8'} 
+ body=[{"book_name":"RobotFramework","isbn":"1361","aisle":"11132","author":"John foe"}] 
+ </msg>
+<msg time="2024-09-11T22:14:57.884750" level="INFO">${get_response} = &lt;Response [200]&gt;</msg>
+<var>${get_response}</var>
+<arg>${base_url}/Library/GetBook.php</arg>
+<arg>params=ID=${book_id}</arg>
+<arg>expected_status=200</arg>
+<doc>Sends a GET request.</doc>
+<status status="PASS" start="2024-09-11T22:14:57.839929" elapsed="0.044821"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2024-09-11T22:14:57.884750" level="INFO">[{'book_name': 'RobotFramework', 'isbn': '1361', 'aisle': '11132', 'author': 'John foe'}]</msg>
+<arg>${get_response.json()}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2024-09-11T22:14:57.884750" elapsed="0.000000"/>
+</kw>
+<kw name="Should Be Equal As Strings" owner="BuiltIn">
+<arg>${get_response.json()}[0][book_name]</arg>
+<arg>${book_name}</arg>
+<doc>Fails if objects are unequal after converting them to strings.</doc>
+<status status="PASS" start="2024-09-11T22:14:57.884750" elapsed="0.000000"/>
+</kw>
+<tag>API</tag>
+<status status="PASS" start="2024-09-11T22:14:57.839929" elapsed="0.044821"/>
+</test>
+<test id="s1-s1-t4" name="Delete the book created" line="38">
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2024-09-11T22:14:57.884750" level="INFO">${delete_request} = {'ID': '136111132'}</msg>
+<var>${delete_request}</var>
+<arg>ID=${book_id}</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2024-09-11T22:14:57.884750" elapsed="0.000000"/>
+</kw>
+<kw name="POST" owner="RequestsLibrary">
+<msg time="2024-09-11T22:14:57.931990" level="INFO">POST Request : url=http://216.10.245.166/Library/DeleteBook.php 
+ path_url=/Library/DeleteBook.php 
+ headers={'User-Agent': 'python-requests/2.32.3', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Content-Length': '19', 'Content-Type': 'application/json'} 
+ body=b'{"ID": "136111132"}' 
+ </msg>
+<msg time="2024-09-11T22:14:57.931990" level="INFO">POST Response : url=http://216.10.245.166/Library/DeleteBook.php 
+ status=200, reason=OK 
+ headers={'Date': 'Wed, 11 Sep 2024 16:44:58 GMT', 'Server': 'Apache', 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'POST', 'Access-Control-Max-Age': '3600', 'Access-Control-Allow-Headers': 'Content-Type, Access-Control-Allow-Headers, Authorization, X-Requested-With', 'Keep-Alive': 'timeout=5, max=100', 'Connection': 'Keep-Alive', 'Transfer-Encoding': 'chunked', 'Content-Type': 'application/json;charset=UTF-8'} 
+ body={"msg":"book is successfully deleted"} 
+ </msg>
+<msg time="2024-09-11T22:14:57.931990" level="INFO">${delete_response} = &lt;Response [200]&gt;</msg>
+<var>${delete_response}</var>
+<arg>${base_url}/Library/DeleteBook.php</arg>
+<arg>json=${delete_request}</arg>
+<arg>expected_status=200</arg>
+<doc>Sends a POST request.</doc>
+<status status="PASS" start="2024-09-11T22:14:57.884750" elapsed="0.047240"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2024-09-11T22:14:57.931990" level="INFO">{'msg': 'book is successfully deleted'}</msg>
+<arg>${delete_response.json()}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2024-09-11T22:14:57.931990" elapsed="0.000000"/>
+</kw>
+<kw name="Should Be Equal As Strings" owner="BuiltIn">
+<arg>book is successfully deleted</arg>
+<arg>${delete_response.json()}[msg]</arg>
+<doc>Fails if objects are unequal after converting them to strings.</doc>
+<status status="PASS" start="2024-09-11T22:14:57.940094" elapsed="0.000000"/>
+</kw>
+<tag>API</tag>
+<status status="PASS" start="2024-09-11T22:14:57.884750" elapsed="0.055344"/>
+</test>
+<status status="PASS" start="2024-09-11T22:14:57.205807" elapsed="0.734287"/>
+</suite>
+<suite id="s1-s2" name="Login" source="C:\Users\Pravin Wakle\PycharmProjects\RobotFramework2.0\tests\login.robot">
+<test id="s1-s2-t1" name="Validate UnSuccessful Login" line="13">
+<kw name="Launch the browser and navigate to url" owner="Base" type="SETUP">
+<kw name="Create Webdriver" owner="SeleniumLibrary">
+<msg time="2024-09-11T22:14:58.122494" level="INFO">Creating an instance of the Chrome WebDriver.</msg>
+<arg>Chrome</arg>
+<arg>executable_path=/Users/drivers/chromedriver</arg>
+<doc>Creates an instance of Selenium WebDriver.</doc>
+<status status="PASS" start="2024-09-11T22:14:58.122494" elapsed="1.153693"/>
+</kw>
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2024-09-11T22:14:59.276187" level="INFO">Opening url 'https://rahulshettyacademy.com/loginpagePractise/'</msg>
+<arg>${url}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2024-09-11T22:14:59.276187" elapsed="0.274754"/>
+</kw>
+<status status="PASS" start="2024-09-11T22:14:58.122494" elapsed="1.431711"/>
+</kw>
+<kw name="Enter credentials" owner="LandingPage">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2024-09-11T22:14:59.554205" level="INFO">Typing text 'rahulshettyacademy' into text field 'id=username'.</msg>
+<arg>id=username</arg>
+<arg>${username}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2024-09-11T22:14:59.554205" elapsed="0.298557"/>
+</kw>
+<kw name="Input Password" owner="SeleniumLibrary">
+<msg time="2024-09-11T22:14:59.852762" level="INFO">Typing password into text field 'id=password'.</msg>
+<msg time="2024-09-11T22:14:59.902169" level="INFO">Temporally setting log level to: NONE</msg>
+<arg>id=password</arg>
+<arg>${password}</arg>
+<doc>Types the given password into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2024-09-11T22:14:59.852762" elapsed="0.129142"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2024-09-11T22:14:59.981904" level="INFO">Clicking button 'id=signInBtn'.</msg>
+<arg>id=signInBtn</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2024-09-11T22:14:59.981904" elapsed="0.084712"/>
+</kw>
+<arg>${user_name}</arg>
+<arg>${invalid_password}</arg>
+<status status="PASS" start="2024-09-11T22:14:59.554205" elapsed="0.521519"/>
+</kw>
+<kw name="Wait Until Element Is Visible in the page" owner="LandingPage">
+<kw name="Wait Until element passed Is located in the page" owner="Base">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${page_locator}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2024-09-11T22:15:00.075724" elapsed="2.139064"/>
+</kw>
+<arg>${login_error_message}</arg>
+<status status="PASS" start="2024-09-11T22:15:00.075724" elapsed="2.139064"/>
+</kw>
+<status status="PASS" start="2024-09-11T22:15:00.075724" elapsed="2.139064"/>
+</kw>
+<kw name="Verify the error message is correct" owner="LandingPage">
+<kw name="Get Text" owner="SeleniumLibrary">
+<msg time="2024-09-11T22:15:02.253552" level="INFO">${Result} = Incorrect username/password.</msg>
+<var>${Result}</var>
+<arg>${login_error_message}</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="PASS" start="2024-09-11T22:15:02.214788" elapsed="0.038764"/>
+</kw>
+<kw name="Should Be Equal As Strings" owner="BuiltIn">
+<arg>${Result}</arg>
+<arg>Incorrect username/password.</arg>
+<doc>Fails if objects are unequal after converting them to strings.</doc>
+<status status="PASS" start="2024-09-11T22:15:02.253552" elapsed="0.000000"/>
+</kw>
+<status status="PASS" start="2024-09-11T22:15:02.214788" elapsed="0.038764"/>
+</kw>
+<tag>smoke</tag>
+<status status="PASS" start="2024-09-11T22:14:58.122494" elapsed="4.131058"/>
+</test>
+<test id="s1-s2-t2" name="Validate Cards display in the shopping page" line="19">
+<kw name="Launch the browser and navigate to url" owner="Base" type="SETUP">
+<kw name="Create Webdriver" owner="SeleniumLibrary">
+<msg time="2024-09-11T22:15:02.253552" level="INFO">Creating an instance of the Chrome WebDriver.</msg>
+<arg>Chrome</arg>
+<arg>executable_path=/Users/drivers/chromedriver</arg>
+<doc>Creates an instance of Selenium WebDriver.</doc>
+<status status="PASS" start="2024-09-11T22:15:02.253552" elapsed="1.131089"/>
+</kw>
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2024-09-11T22:15:03.384641" level="INFO">Opening url 'https://rahulshettyacademy.com/loginpagePractise/'</msg>
+<arg>${url}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2024-09-11T22:15:03.384641" elapsed="0.196759"/>
+</kw>
+<status status="PASS" start="2024-09-11T22:15:02.253552" elapsed="1.329489"/>
+</kw>
+<kw name="Enter credentials" owner="LandingPage">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2024-09-11T22:15:03.583965" level="INFO">Typing text 'rahulshettyacademy' into text field 'id=username'.</msg>
+<arg>id=username</arg>
+<arg>${username}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2024-09-11T22:15:03.583965" elapsed="0.248552"/>
+</kw>
+<kw name="Input Password" owner="SeleniumLibrary">
+<msg time="2024-09-11T22:15:03.832517" level="INFO">Typing password into text field 'id=password'.</msg>
+<msg time="2024-09-11T22:15:03.889985" level="INFO">Temporally setting log level to: NONE</msg>
+<arg>id=password</arg>
+<arg>${password}</arg>
+<doc>Types the given password into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2024-09-11T22:15:03.832517" elapsed="0.165821"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2024-09-11T22:15:03.998338" level="INFO">Clicking button 'id=signInBtn'.</msg>
+<arg>id=signInBtn</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2024-09-11T22:15:03.998338" elapsed="0.092810"/>
+</kw>
+<arg>${user_name}</arg>
+<arg>${valid_password}</arg>
+<status status="PASS" start="2024-09-11T22:15:03.583965" elapsed="0.508492"/>
+</kw>
+<kw name="Wait Until Element Is Visible in the page" owner="ShopPage">
+<kw name="Wait Until element passed Is located in the page" owner="Base">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${page_locator}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2024-09-11T22:15:04.092457" elapsed="2.761845"/>
+</kw>
+<arg>${shop_page_load}</arg>
+<status status="PASS" start="2024-09-11T22:15:04.092457" elapsed="2.761845"/>
+</kw>
+<status status="PASS" start="2024-09-11T22:15:04.092457" elapsed="2.761845"/>
+</kw>
+<kw name="Verify Card titles in the page" owner="ShopPage">
+<kw name="Create List" owner="BuiltIn">
+<msg time="2024-09-11T22:15:06.854302" level="INFO">@{expectedList} = [ iphone X | Samsung Note 8 | Nokia Edge | Blackberry ]</msg>
+<var>@{expectedList}</var>
+<arg>iphone X</arg>
+<arg>Samsung Note 8</arg>
+<arg>Nokia Edge</arg>
+<arg>Blackberry</arg>
+<doc>Returns a list containing given items.</doc>
+<status status="PASS" start="2024-09-11T22:15:06.854302" elapsed="0.000000"/>
+</kw>
+<kw name="Get WebElements" owner="SeleniumLibrary">
+<msg time="2024-09-11T22:15:06.868060" level="INFO">${elements} = [&lt;selenium.webdriver.remote.webelement.WebElement (session="1d987e7ee0fcabc7ac7bdc6297ccd4f1", element="f.6E3696EE41642CB50D45897CDCE4090E.d.2FA6C4AB643080AAEFBBBC927B2F5D36.e.280")&gt;, &lt;selenium.webdri...</msg>
+<var>${elements}</var>
+<arg>css:.card-title</arg>
+<doc>Returns a list of WebElement objects matching the ``locator``.</doc>
+<status status="PASS" start="2024-09-11T22:15:06.854302" elapsed="0.013758"/>
+</kw>
+<kw name="Create List" owner="BuiltIn">
+<msg time="2024-09-11T22:15:06.868060" level="INFO">@{actualList} = [ ]</msg>
+<var>@{actualList}</var>
+<doc>Returns a list containing given items.</doc>
+<status status="PASS" start="2024-09-11T22:15:06.868060" elapsed="0.000000"/>
+</kw>
+<for flavor="IN">
+<iter>
+<kw name="Log" owner="BuiltIn">
+<msg time="2024-09-11T22:15:06.892317" level="INFO">iphone X</msg>
+<arg>${element.text}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2024-09-11T22:15:06.868060" elapsed="0.024257"/>
+</kw>
+<kw name="Append To List" owner="Collections">
+<arg>${actualList}</arg>
+<arg>${element.text}</arg>
+<doc>Adds ``values`` to the end of ``list``.</doc>
+<status status="PASS" start="2024-09-11T22:15:06.892317" elapsed="0.005776"/>
+</kw>
+<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="1d987e7ee0fcabc7ac7bdc6297ccd4f1", element="f.6E3696EE41642CB50D45897CDCE4090E.d.2FA6C4AB643080AAEFBBBC927B2F5D36.e.280")&gt;</var>
+<status status="PASS" start="2024-09-11T22:15:06.868060" elapsed="0.030033"/>
+</iter>
+<iter>
+<kw name="Log" owner="BuiltIn">
+<msg time="2024-09-11T22:15:06.916304" level="INFO">Samsung Note 8</msg>
+<arg>${element.text}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2024-09-11T22:15:06.898093" elapsed="0.018211"/>
+</kw>
+<kw name="Append To List" owner="Collections">
+<arg>${actualList}</arg>
+<arg>${element.text}</arg>
+<doc>Adds ``values`` to the end of ``list``.</doc>
+<status status="PASS" start="2024-09-11T22:15:06.916304" elapsed="0.014447"/>
+</kw>
+<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="1d987e7ee0fcabc7ac7bdc6297ccd4f1", element="f.6E3696EE41642CB50D45897CDCE4090E.d.2FA6C4AB643080AAEFBBBC927B2F5D36.e.292")&gt;</var>
+<status status="PASS" start="2024-09-11T22:15:06.898093" elapsed="0.032658"/>
+</iter>
+<iter>
+<kw name="Log" owner="BuiltIn">
+<msg time="2024-09-11T22:15:06.946347" level="INFO">Nokia Edge</msg>
+<arg>${element.text}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2024-09-11T22:15:06.932764" elapsed="0.013583"/>
+</kw>
+<kw name="Append To List" owner="Collections">
+<arg>${actualList}</arg>
+<arg>${element.text}</arg>
+<doc>Adds ``values`` to the end of ``list``.</doc>
+<status status="PASS" start="2024-09-11T22:15:06.946347" elapsed="0.014037"/>
+</kw>
+<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="1d987e7ee0fcabc7ac7bdc6297ccd4f1", element="f.6E3696EE41642CB50D45897CDCE4090E.d.2FA6C4AB643080AAEFBBBC927B2F5D36.e.304")&gt;</var>
+<status status="PASS" start="2024-09-11T22:15:06.932764" elapsed="0.027620"/>
+</iter>
+<iter>
+<kw name="Log" owner="BuiltIn">
+<msg time="2024-09-11T22:15:06.979784" level="INFO">Blackberry</msg>
+<arg>${element.text}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2024-09-11T22:15:06.963001" elapsed="0.017539"/>
+</kw>
+<kw name="Append To List" owner="Collections">
+<arg>${actualList}</arg>
+<arg>${element.text}</arg>
+<doc>Adds ``values`` to the end of ``list``.</doc>
+<status status="PASS" start="2024-09-11T22:15:06.980540" elapsed="0.016056"/>
+</kw>
+<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="1d987e7ee0fcabc7ac7bdc6297ccd4f1", element="f.6E3696EE41642CB50D45897CDCE4090E.d.2FA6C4AB643080AAEFBBBC927B2F5D36.e.316")&gt;</var>
+<status status="PASS" start="2024-09-11T22:15:06.963001" elapsed="0.033595"/>
+</iter>
+<var>${element}</var>
+<value>@{elements}</value>
+<status status="PASS" start="2024-09-11T22:15:06.868060" elapsed="0.128536"/>
+</for>
+<kw name="Lists Should Be Equal" owner="Collections">
+<msg time="2024-09-11T22:15:06.996596" level="INFO">False</msg>
+<arg>${expectedList}</arg>
+<arg>${actualList}</arg>
+<doc>Fails if given lists are unequal.</doc>
+<status status="PASS" start="2024-09-11T22:15:06.996596" elapsed="0.000000"/>
+</kw>
+<status status="PASS" start="2024-09-11T22:15:06.854302" elapsed="0.142294"/>
+</kw>
+<status status="PASS" start="2024-09-11T22:15:02.253552" elapsed="4.743044"/>
+</test>
+<test id="s1-s2-t3" name="Validate child window Functionality" line="28">
+<kw name="Launch the browser and navigate to url" owner="Base" type="SETUP">
+<kw name="Create Webdriver" owner="SeleniumLibrary">
+<msg time="2024-09-11T22:15:06.996596" level="INFO">Creating an instance of the Chrome WebDriver.</msg>
+<arg>Chrome</arg>
+<arg>executable_path=/Users/drivers/chromedriver</arg>
+<doc>Creates an instance of Selenium WebDriver.</doc>
+<status status="PASS" start="2024-09-11T22:15:06.996596" elapsed="1.099323"/>
+</kw>
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2024-09-11T22:15:08.095919" level="INFO">Opening url 'https://rahulshettyacademy.com/loginpagePractise/'</msg>
+<arg>${url}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2024-09-11T22:15:08.095919" elapsed="0.225538"/>
+</kw>
+<status status="PASS" start="2024-09-11T22:15:06.996596" elapsed="1.324861"/>
+</kw>
+<kw name="Select the link of child window" owner="LandingPage">
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2024-09-11T22:15:08.321457" level="INFO">Clicking element 'css:.blinkingText'.</msg>
+<arg>css:.blinkingText</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2024-09-11T22:15:08.321457" elapsed="0.213131"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2024-09-11T22:15:13.538867" level="INFO">Slept 5 seconds.</msg>
+<arg>5s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2024-09-11T22:15:08.538327" elapsed="5.000540"/>
+</kw>
+<status status="PASS" start="2024-09-11T22:15:08.321457" elapsed="5.217410"/>
+</kw>
+<kw name="Verify the user is switched to child window" owner="LandingPage">
+<kw name="Switch Window" owner="SeleniumLibrary">
+<arg>NEW</arg>
+<doc>Switches to browser window matching ``locator``.</doc>
+<status status="PASS" start="2024-09-11T22:15:13.538867" elapsed="0.022595"/>
+</kw>
+<kw name="Element Text Should Be" owner="SeleniumLibrary">
+<msg time="2024-09-11T22:15:13.561462" level="INFO">Verifying element 'css:h1' contains exact text 'DOCUMENTS REQUEST'.</msg>
+<arg>css:h1</arg>
+<arg>DOCUMENTS REQUEST</arg>
+<doc>Verifies that element ``locator`` contains exact the text ``expected``.</doc>
+<status status="PASS" start="2024-09-11T22:15:13.561462" elapsed="0.020666"/>
+</kw>
+<status status="PASS" start="2024-09-11T22:15:13.538867" elapsed="0.049957"/>
+</kw>
+<kw name="Grab the email id if in child window" owner="LandingPage">
+<kw name="Get Text" owner="SeleniumLibrary">
+<msg time="2024-09-11T22:15:13.612520" level="INFO">${text} = Please email us at mentor@rahulshettyacademy.com with below template to receive response</msg>
+<var>${text}</var>
+<arg>css:.red</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="PASS" start="2024-09-11T22:15:13.588824" elapsed="0.024206"/>
+</kw>
+<kw name="Split String" owner="String">
+<msg time="2024-09-11T22:15:13.613536" level="INFO">@{words1} = [ Please email us  |  mentor@rahulshettyacademy.com with below templ | e to receive response ]</msg>
+<var>@{words1}</var>
+<arg>${text}</arg>
+<arg>at</arg>
+<doc>Splits the ``string`` using ``separator`` as a delimiter string.</doc>
+<status status="PASS" start="2024-09-11T22:15:13.613030" elapsed="0.000506"/>
+</kw>
+<kw name="Get From List" owner="Collections">
+<msg time="2024-09-11T22:15:13.613536" level="INFO">${text_split} =  mentor@rahulshettyacademy.com with below templ</msg>
+<var>${text_split}</var>
+<arg>${words1}</arg>
+<arg>1</arg>
+<doc>Returns the value specified with an ``index`` from ``list``.</doc>
+<status status="PASS" start="2024-09-11T22:15:13.613536" elapsed="0.000000"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2024-09-11T22:15:13.613536" level="INFO"> mentor@rahulshettyacademy.com with below templ</msg>
+<arg>${text_split}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2024-09-11T22:15:13.613536" elapsed="0.000000"/>
+</kw>
+<kw name="Split String" owner="String">
+<msg time="2024-09-11T22:15:13.613536" level="INFO">@{words2} = [ mentor@rahulshettyacademy.com | with | below | templ ]</msg>
+<var>@{words2}</var>
+<arg>${text_split}</arg>
+<doc>Splits the ``string`` using ``separator`` as a delimiter string.</doc>
+<status status="PASS" start="2024-09-11T22:15:13.613536" elapsed="0.000000"/>
+</kw>
+<kw name="Get From List" owner="Collections">
+<msg time="2024-09-11T22:15:13.613536" level="INFO">${email} = mentor@rahulshettyacademy.com</msg>
+<var>${email}</var>
+<arg>${words2}</arg>
+<arg>0</arg>
+<doc>Returns the value specified with an ``index`` from ``list``.</doc>
+<status status="PASS" start="2024-09-11T22:15:13.613536" elapsed="0.000000"/>
+</kw>
+<kw name="Set Global Variable" owner="BuiltIn">
+<msg time="2024-09-11T22:15:13.613536" level="INFO">${email} = mentor@rahulshettyacademy.com</msg>
+<arg>${email}</arg>
+<doc>Makes a variable available globally in all tests and suites.</doc>
+<status status="PASS" start="2024-09-11T22:15:13.613536" elapsed="0.000000"/>
+</kw>
+<status status="PASS" start="2024-09-11T22:15:13.588824" elapsed="0.024712"/>
+</kw>
+<kw name="Switch to parent window and enter the email" owner="LandingPage">
+<kw name="Switch Window" owner="SeleniumLibrary">
+<arg>MAIN</arg>
+<doc>Switches to browser window matching ``locator``.</doc>
+<status status="PASS" start="2024-09-11T22:15:13.613536" elapsed="0.026134"/>
+</kw>
+<kw name="Title Should Be" owner="SeleniumLibrary">
+<msg time="2024-09-11T22:15:13.673124" level="INFO">Page title is 'LoginPage Practise | Rahul Shetty Academy'.</msg>
+<arg>LoginPage Practise | Rahul Shetty Academy</arg>
+<doc>Verifies that the current page title equals ``title``.</doc>
+<status status="PASS" start="2024-09-11T22:15:13.639670" elapsed="0.033454"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2024-09-11T22:15:13.673124" level="INFO">Typing text 'mentor@rahulshettyacademy.com' into text field 'id=username'.</msg>
+<arg>id=username</arg>
+<arg>${email}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2024-09-11T22:15:13.673124" elapsed="0.398586"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2024-09-11T22:15:19.072189" level="INFO">Slept 5 seconds.</msg>
+<arg>5s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2024-09-11T22:15:14.071710" elapsed="5.000479"/>
+</kw>
+<status status="PASS" start="2024-09-11T22:15:13.613536" elapsed="5.458653"/>
+</kw>
+<status status="PASS" start="2024-09-11T22:15:06.996596" elapsed="12.075593"/>
+</test>
+<doc>To validate the Login form</doc>
+<status status="PASS" start="2024-09-11T22:14:57.940094" elapsed="21.135119"/>
+</suite>
+<suite id="s1-s3" name="MultiLogin" source="C:\Users\Pravin Wakle\PycharmProjects\RobotFramework2.0\tests\MultiLogin.robot">
+<test id="s1-s3-t1" name="Validate Login with invalid username" line="12">
+<kw name="Launch the browser and navigate to url" owner="Base" type="SETUP">
+<kw name="Create Webdriver" owner="SeleniumLibrary">
+<msg time="2024-09-11T22:15:19.091169" level="INFO">Creating an instance of the Chrome WebDriver.</msg>
+<arg>Chrome</arg>
+<arg>executable_path=/Users/drivers/chromedriver</arg>
+<doc>Creates an instance of Selenium WebDriver.</doc>
+<status status="PASS" start="2024-09-11T22:15:19.090370" elapsed="1.137054"/>
+</kw>
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2024-09-11T22:15:20.230510" level="INFO">Opening url 'https://rahulshettyacademy.com/loginpagePractise/'</msg>
+<arg>${url}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2024-09-11T22:15:20.227424" elapsed="0.209417"/>
+</kw>
+<status status="PASS" start="2024-09-11T22:15:19.090370" elapsed="1.346471"/>
+</kw>
+<kw name="Validate UnSuccessful Login">
+<kw name="Enter credentials" owner="LandingPage">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2024-09-11T22:15:20.436841" level="INFO">Typing text 'dashed' into text field 'id=username'.</msg>
+<arg>id=username</arg>
+<arg>${username}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2024-09-11T22:15:20.436841" elapsed="0.222243"/>
+</kw>
+<kw name="Input Password" owner="SeleniumLibrary">
+<msg time="2024-09-11T22:15:20.659084" level="INFO">Typing password into text field 'id=password'.</msg>
+<msg time="2024-09-11T22:15:20.715718" level="INFO">Temporally setting log level to: NONE</msg>
+<arg>id=password</arg>
+<arg>${password}</arg>
+<doc>Types the given password into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2024-09-11T22:15:20.659084" elapsed="0.172477"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2024-09-11T22:15:20.831561" level="INFO">Clicking button 'id=signInBtn'.</msg>
+<arg>id=signInBtn</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2024-09-11T22:15:20.831561" elapsed="0.121246"/>
+</kw>
+<arg>${user_name}</arg>
+<arg>${invalid_password}</arg>
+<status status="PASS" start="2024-09-11T22:15:20.436841" elapsed="0.515966"/>
+</kw>
+<kw name="Wait Until Element Is Visible in the page" owner="LandingPage">
+<kw name="Wait Until element passed Is located in the page" owner="Base">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${page_locator}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2024-09-11T22:15:20.953827" elapsed="2.227516"/>
+</kw>
+<arg>${login_error_message}</arg>
+<status status="PASS" start="2024-09-11T22:15:20.953827" elapsed="2.227516"/>
+</kw>
+<status status="PASS" start="2024-09-11T22:15:20.952807" elapsed="2.228536"/>
+</kw>
+<kw name="Verify the error message is correct" owner="LandingPage">
+<kw name="Get Text" owner="SeleniumLibrary">
+<msg time="2024-09-11T22:15:23.212314" level="INFO">${Result} = Incorrect username/password.</msg>
+<var>${Result}</var>
+<arg>${login_error_message}</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="PASS" start="2024-09-11T22:15:23.181343" elapsed="0.030971"/>
+</kw>
+<kw name="Should Be Equal As Strings" owner="BuiltIn">
+<arg>${Result}</arg>
+<arg>Incorrect username/password.</arg>
+<doc>Fails if objects are unequal after converting them to strings.</doc>
+<status status="PASS" start="2024-09-11T22:15:23.212314" elapsed="0.000000"/>
+</kw>
+<status status="PASS" start="2024-09-11T22:15:23.181343" elapsed="0.030971"/>
+</kw>
+<arg>dashed</arg>
+<arg>learning</arg>
+<status status="PASS" start="2024-09-11T22:15:20.436841" elapsed="2.775473"/>
+</kw>
+<status status="PASS" start="2024-09-11T22:15:19.089363" elapsed="4.122951"/>
+</test>
+<test id="s1-s3-t2" name="Validate Login with invalid password" line="13">
+<kw name="Launch the browser and navigate to url" owner="Base" type="SETUP">
+<kw name="Create Webdriver" owner="SeleniumLibrary">
+<msg time="2024-09-11T22:15:23.222870" level="INFO">Creating an instance of the Chrome WebDriver.</msg>
+<arg>Chrome</arg>
+<arg>executable_path=/Users/drivers/chromedriver</arg>
+<doc>Creates an instance of Selenium WebDriver.</doc>
+<status status="PASS" start="2024-09-11T22:15:23.222870" elapsed="1.127362"/>
+</kw>
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2024-09-11T22:15:24.350232" level="INFO">Opening url 'https://rahulshettyacademy.com/loginpagePractise/'</msg>
+<arg>${url}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2024-09-11T22:15:24.350232" elapsed="0.464109"/>
+</kw>
+<status status="PASS" start="2024-09-11T22:15:23.222870" elapsed="1.591471"/>
+</kw>
+<kw name="Validate UnSuccessful Login">
+<kw name="Enter credentials" owner="LandingPage">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2024-09-11T22:15:24.817557" level="INFO">Typing text 'rahulshettyacademy' into text field 'id=username'.</msg>
+<arg>id=username</arg>
+<arg>${username}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2024-09-11T22:15:24.817014" elapsed="0.487348"/>
+</kw>
+<kw name="Input Password" owner="SeleniumLibrary">
+<msg time="2024-09-11T22:15:25.304943" level="INFO">Typing password into text field 'id=password'.</msg>
+<msg time="2024-09-11T22:15:25.370692" level="INFO">Temporally setting log level to: NONE</msg>
+<arg>id=password</arg>
+<arg>${password}</arg>
+<doc>Types the given password into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2024-09-11T22:15:25.304362" elapsed="0.200027"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2024-09-11T22:15:25.504389" level="INFO">Clicking button 'id=signInBtn'.</msg>
+<arg>id=signInBtn</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2024-09-11T22:15:25.504389" elapsed="0.107864"/>
+</kw>
+<arg>${user_name}</arg>
+<arg>${invalid_password}</arg>
+<status status="PASS" start="2024-09-11T22:15:24.816853" elapsed="0.795917"/>
+</kw>
+<kw name="Wait Until Element Is Visible in the page" owner="LandingPage">
+<kw name="Wait Until element passed Is located in the page" owner="Base">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${page_locator}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2024-09-11T22:15:25.615359" elapsed="2.192955"/>
+</kw>
+<arg>${login_error_message}</arg>
+<status status="PASS" start="2024-09-11T22:15:25.614570" elapsed="2.193744"/>
+</kw>
+<status status="PASS" start="2024-09-11T22:15:25.614133" elapsed="2.194181"/>
+</kw>
+<kw name="Verify the error message is correct" owner="LandingPage">
+<kw name="Get Text" owner="SeleniumLibrary">
+<msg time="2024-09-11T22:15:27.841738" level="INFO">${Result} = Incorrect username/password.</msg>
+<var>${Result}</var>
+<arg>${login_error_message}</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="PASS" start="2024-09-11T22:15:27.808314" elapsed="0.033424"/>
+</kw>
+<kw name="Should Be Equal As Strings" owner="BuiltIn">
+<arg>${Result}</arg>
+<arg>Incorrect username/password.</arg>
+<doc>Fails if objects are unequal after converting them to strings.</doc>
+<status status="PASS" start="2024-09-11T22:15:27.841738" elapsed="0.000000"/>
+</kw>
+<status status="PASS" start="2024-09-11T22:15:27.808314" elapsed="0.033424"/>
+</kw>
+<arg>rahulshettyacademy</arg>
+<arg>ploudfg</arg>
+<status status="PASS" start="2024-09-11T22:15:24.814341" elapsed="3.027397"/>
+</kw>
+<status status="PASS" start="2024-09-11T22:15:23.222870" elapsed="4.618868"/>
+</test>
+<test id="s1-s3-t3" name="Validate Login with special characters" line="14">
+<kw name="Launch the browser and navigate to url" owner="Base" type="SETUP">
+<kw name="Create Webdriver" owner="SeleniumLibrary">
+<msg time="2024-09-11T22:15:27.848121" level="INFO">Creating an instance of the Chrome WebDriver.</msg>
+<arg>Chrome</arg>
+<arg>executable_path=/Users/drivers/chromedriver</arg>
+<doc>Creates an instance of Selenium WebDriver.</doc>
+<status status="PASS" start="2024-09-11T22:15:27.848121" elapsed="1.199300"/>
+</kw>
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2024-09-11T22:15:29.047421" level="INFO">Opening url 'https://rahulshettyacademy.com/loginpagePractise/'</msg>
+<arg>${url}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2024-09-11T22:15:29.047421" elapsed="0.660980"/>
+</kw>
+<status status="PASS" start="2024-09-11T22:15:27.847248" elapsed="1.861153"/>
+</kw>
+<kw name="Validate UnSuccessful Login">
+<kw name="Enter credentials" owner="LandingPage">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2024-09-11T22:15:29.710960" level="INFO">Typing text '!@@*' into text field 'id=username'.</msg>
+<arg>id=username</arg>
+<arg>${username}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2024-09-11T22:15:29.709524" elapsed="0.244361"/>
+</kw>
+<kw name="Input Password" owner="SeleniumLibrary">
+<msg time="2024-09-11T22:15:29.953885" level="INFO">Typing password into text field 'id=password'.</msg>
+<msg time="2024-09-11T22:15:30.011214" level="INFO">Temporally setting log level to: NONE</msg>
+<arg>id=password</arg>
+<arg>${password}</arg>
+<doc>Types the given password into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2024-09-11T22:15:29.953885" elapsed="0.177286"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2024-09-11T22:15:30.132169" level="INFO">Clicking button 'id=signInBtn'.</msg>
+<arg>id=signInBtn</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2024-09-11T22:15:30.132169" elapsed="0.082744"/>
+</kw>
+<arg>${user_name}</arg>
+<arg>${invalid_password}</arg>
+<status status="PASS" start="2024-09-11T22:15:29.709524" elapsed="0.515410"/>
+</kw>
+<kw name="Wait Until Element Is Visible in the page" owner="LandingPage">
+<kw name="Wait Until element passed Is located in the page" owner="Base">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${page_locator}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2024-09-11T22:15:30.228174" elapsed="2.122313"/>
+</kw>
+<arg>${login_error_message}</arg>
+<status status="PASS" start="2024-09-11T22:15:30.224934" elapsed="2.125553"/>
+</kw>
+<status status="PASS" start="2024-09-11T22:15:30.224934" elapsed="2.125553"/>
+</kw>
+<kw name="Verify the error message is correct" owner="LandingPage">
+<kw name="Get Text" owner="SeleniumLibrary">
+<msg time="2024-09-11T22:15:32.384259" level="INFO">${Result} = Incorrect username/password.</msg>
+<var>${Result}</var>
+<arg>${login_error_message}</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="PASS" start="2024-09-11T22:15:32.350487" elapsed="0.033772"/>
+</kw>
+<kw name="Should Be Equal As Strings" owner="BuiltIn">
+<arg>${Result}</arg>
+<arg>Incorrect username/password.</arg>
+<doc>Fails if objects are unequal after converting them to strings.</doc>
+<status status="PASS" start="2024-09-11T22:15:32.384259" elapsed="0.000000"/>
+</kw>
+<status status="PASS" start="2024-09-11T22:15:32.350487" elapsed="0.033772"/>
+</kw>
+<arg>!@@*</arg>
+<arg>learning</arg>
+<status status="PASS" start="2024-09-11T22:15:29.709524" elapsed="2.674735"/>
+</kw>
+<status status="PASS" start="2024-09-11T22:15:27.845103" elapsed="4.539156"/>
+</test>
+<doc>To validate the Login form</doc>
+<status status="PASS" start="2024-09-11T22:15:19.078020" elapsed="13.306239"/>
+</suite>
+<suite id="s1-s4" name="MultiLoginExcel" source="C:\Users\Pravin Wakle\PycharmProjects\RobotFramework2.0\tests\MultiLoginExcel.robot">
+<test id="s1-s4-t1" name="Validate Login with invalid username" line="14">
+<kw name="Launch the browser and navigate to url" owner="Base" type="SETUP">
+<kw name="Create Webdriver" owner="SeleniumLibrary">
+<msg time="2024-09-11T22:15:32.447206" level="INFO">Creating an instance of the Chrome WebDriver.</msg>
+<arg>Chrome</arg>
+<arg>executable_path=/Users/drivers/chromedriver</arg>
+<doc>Creates an instance of Selenium WebDriver.</doc>
+<status status="PASS" start="2024-09-11T22:15:32.447206" elapsed="1.241332"/>
+</kw>
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2024-09-11T22:15:33.688538" level="INFO">Opening url 'https://rahulshettyacademy.com/loginpagePractise/'</msg>
+<arg>${url}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2024-09-11T22:15:33.688538" elapsed="0.293257"/>
+</kw>
+<status status="PASS" start="2024-09-11T22:15:32.447206" elapsed="1.534850"/>
+</kw>
+<kw name="Validate UnSuccessful Login">
+<kw name="Enter credentials" owner="LandingPage">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2024-09-11T22:15:33.982565" level="INFO">Typing text 'dashed' into text field 'id=username'.</msg>
+<arg>id=username</arg>
+<arg>${username}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2024-09-11T22:15:33.982565" elapsed="0.239383"/>
+</kw>
+<kw name="Input Password" owner="SeleniumLibrary">
+<msg time="2024-09-11T22:15:34.222431" level="INFO">Typing password into text field 'id=password'.</msg>
+<msg time="2024-09-11T22:15:34.308230" level="INFO">Temporally setting log level to: NONE</msg>
+<arg>id=password</arg>
+<arg>${password}</arg>
+<doc>Types the given password into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2024-09-11T22:15:34.222431" elapsed="0.209157"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2024-09-11T22:15:34.431588" level="INFO">Clicking button 'id=signInBtn'.</msg>
+<arg>id=signInBtn</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2024-09-11T22:15:34.431588" elapsed="0.136504"/>
+</kw>
+<arg>${user_name}</arg>
+<arg>${invalid_password}</arg>
+<status status="PASS" start="2024-09-11T22:15:33.982565" elapsed="0.585527"/>
+</kw>
+<kw name="Wait Until Element Is Visible in the page" owner="LandingPage">
+<kw name="Wait Until element passed Is located in the page" owner="Base">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${page_locator}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2024-09-11T22:15:34.568092" elapsed="2.201537"/>
+</kw>
+<arg>${login_error_message}</arg>
+<status status="PASS" start="2024-09-11T22:15:34.568092" elapsed="2.201537"/>
+</kw>
+<status status="PASS" start="2024-09-11T22:15:34.568092" elapsed="2.201537"/>
+</kw>
+<kw name="Verify the error message is correct" owner="LandingPage">
+<kw name="Get Text" owner="SeleniumLibrary">
+<msg time="2024-09-11T22:15:36.797814" level="INFO">${Result} = Incorrect username/password.</msg>
+<var>${Result}</var>
+<arg>${login_error_message}</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="PASS" start="2024-09-11T22:15:36.769629" elapsed="0.028185"/>
+</kw>
+<kw name="Should Be Equal As Strings" owner="BuiltIn">
+<arg>${Result}</arg>
+<arg>Incorrect username/password.</arg>
+<doc>Fails if objects are unequal after converting them to strings.</doc>
+<status status="PASS" start="2024-09-11T22:15:36.797814" elapsed="0.000000"/>
+</kw>
+<status status="PASS" start="2024-09-11T22:15:36.769629" elapsed="0.028185"/>
+</kw>
+<arg>username=dashed</arg>
+<arg>password=learning</arg>
+<status status="PASS" start="2024-09-11T22:15:33.982565" elapsed="2.815249"/>
+</kw>
+<status status="PASS" start="2024-09-11T22:15:32.447206" elapsed="4.350608"/>
+</test>
+<test id="s1-s4-t2" name="Validate Login with invalid password" line="14">
+<kw name="Launch the browser and navigate to url" owner="Base" type="SETUP">
+<kw name="Create Webdriver" owner="SeleniumLibrary">
+<msg time="2024-09-11T22:15:36.810586" level="INFO">Creating an instance of the Chrome WebDriver.</msg>
+<arg>Chrome</arg>
+<arg>executable_path=/Users/drivers/chromedriver</arg>
+<doc>Creates an instance of Selenium WebDriver.</doc>
+<status status="PASS" start="2024-09-11T22:15:36.807998" elapsed="1.296737"/>
+</kw>
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2024-09-11T22:15:38.105285" level="INFO">Opening url 'https://rahulshettyacademy.com/loginpagePractise/'</msg>
+<arg>${url}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2024-09-11T22:15:38.105285" elapsed="0.376030"/>
+</kw>
+<status status="PASS" start="2024-09-11T22:15:36.807998" elapsed="1.673317"/>
+</kw>
+<kw name="Validate UnSuccessful Login">
+<kw name="Enter credentials" owner="LandingPage">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2024-09-11T22:15:38.483497" level="INFO">Typing text 'rahulshettyacademy' into text field 'id=username'.</msg>
+<arg>id=username</arg>
+<arg>${username}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2024-09-11T22:15:38.483497" elapsed="0.447513"/>
+</kw>
+<kw name="Input Password" owner="SeleniumLibrary">
+<msg time="2024-09-11T22:15:38.931010" level="INFO">Typing password into text field 'id=password'.</msg>
+<msg time="2024-09-11T22:15:38.996899" level="INFO">Temporally setting log level to: NONE</msg>
+<arg>id=password</arg>
+<arg>${password}</arg>
+<doc>Types the given password into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2024-09-11T22:15:38.931010" elapsed="0.185118"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2024-09-11T22:15:39.118347" level="INFO">Clicking button 'id=signInBtn'.</msg>
+<arg>id=signInBtn</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2024-09-11T22:15:39.116128" elapsed="0.125147"/>
+</kw>
+<arg>${user_name}</arg>
+<arg>${invalid_password}</arg>
+<status status="PASS" start="2024-09-11T22:15:38.483497" elapsed="0.757778"/>
+</kw>
+<kw name="Wait Until Element Is Visible in the page" owner="LandingPage">
+<kw name="Wait Until element passed Is located in the page" owner="Base">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${page_locator}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2024-09-11T22:15:39.241275" elapsed="2.189620"/>
+</kw>
+<arg>${login_error_message}</arg>
+<status status="PASS" start="2024-09-11T22:15:39.241275" elapsed="2.189620"/>
+</kw>
+<status status="PASS" start="2024-09-11T22:15:39.241275" elapsed="2.189620"/>
+</kw>
+<kw name="Verify the error message is correct" owner="LandingPage">
+<kw name="Get Text" owner="SeleniumLibrary">
+<msg time="2024-09-11T22:15:41.464583" level="INFO">${Result} = Incorrect username/password.</msg>
+<var>${Result}</var>
+<arg>${login_error_message}</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="PASS" start="2024-09-11T22:15:41.430895" elapsed="0.033688"/>
+</kw>
+<kw name="Should Be Equal As Strings" owner="BuiltIn">
+<arg>${Result}</arg>
+<arg>Incorrect username/password.</arg>
+<doc>Fails if objects are unequal after converting them to strings.</doc>
+<status status="PASS" start="2024-09-11T22:15:41.464583" elapsed="0.000000"/>
+</kw>
+<status status="PASS" start="2024-09-11T22:15:41.430895" elapsed="0.033688"/>
+</kw>
+<arg>username=rahulshettyacademy</arg>
+<arg>password=ploudfg</arg>
+<status status="PASS" start="2024-09-11T22:15:38.481315" elapsed="2.983268"/>
+</kw>
+<status status="PASS" start="2024-09-11T22:15:36.797814" elapsed="4.666769"/>
+</test>
+<test id="s1-s4-t3" name="Validate Login with special characters" line="14">
+<kw name="Launch the browser and navigate to url" owner="Base" type="SETUP">
+<kw name="Create Webdriver" owner="SeleniumLibrary">
+<msg time="2024-09-11T22:15:41.464583" level="INFO">Creating an instance of the Chrome WebDriver.</msg>
+<arg>Chrome</arg>
+<arg>executable_path=/Users/drivers/chromedriver</arg>
+<doc>Creates an instance of Selenium WebDriver.</doc>
+<status status="PASS" start="2024-09-11T22:15:41.464583" elapsed="1.322298"/>
+</kw>
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2024-09-11T22:15:42.786881" level="INFO">Opening url 'https://rahulshettyacademy.com/loginpagePractise/'</msg>
+<arg>${url}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2024-09-11T22:15:42.786881" elapsed="0.315354"/>
+</kw>
+<status status="PASS" start="2024-09-11T22:15:41.464583" elapsed="1.637652"/>
+</kw>
+<kw name="Validate UnSuccessful Login">
+<kw name="Enter credentials" owner="LandingPage">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2024-09-11T22:15:43.112993" level="INFO">Typing text '!@@*' into text field 'id=username'.</msg>
+<arg>id=username</arg>
+<arg>${username}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2024-09-11T22:15:43.111485" elapsed="0.253463"/>
+</kw>
+<kw name="Input Password" owner="SeleniumLibrary">
+<msg time="2024-09-11T22:15:43.365888" level="INFO">Typing password into text field 'id=password'.</msg>
+<msg time="2024-09-11T22:15:43.431296" level="INFO">Temporally setting log level to: NONE</msg>
+<arg>id=password</arg>
+<arg>${password}</arg>
+<doc>Types the given password into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2024-09-11T22:15:43.364948" elapsed="0.175069"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2024-09-11T22:15:43.540017" level="INFO">Clicking button 'id=signInBtn'.</msg>
+<arg>id=signInBtn</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2024-09-11T22:15:43.540017" elapsed="0.092924"/>
+</kw>
+<arg>${user_name}</arg>
+<arg>${invalid_password}</arg>
+<status status="PASS" start="2024-09-11T22:15:43.110108" elapsed="0.522833"/>
+</kw>
+<kw name="Wait Until Element Is Visible in the page" owner="LandingPage">
+<kw name="Wait Until element passed Is located in the page" owner="Base">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${page_locator}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2024-09-11T22:15:43.632941" elapsed="2.197293"/>
+</kw>
+<arg>${login_error_message}</arg>
+<status status="PASS" start="2024-09-11T22:15:43.632941" elapsed="2.197293"/>
+</kw>
+<status status="PASS" start="2024-09-11T22:15:43.632941" elapsed="2.197293"/>
+</kw>
+<kw name="Verify the error message is correct" owner="LandingPage">
+<kw name="Get Text" owner="SeleniumLibrary">
+<msg time="2024-09-11T22:15:45.871052" level="INFO">${Result} = Incorrect username/password.</msg>
+<var>${Result}</var>
+<arg>${login_error_message}</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="PASS" start="2024-09-11T22:15:45.830234" elapsed="0.040818"/>
+</kw>
+<kw name="Should Be Equal As Strings" owner="BuiltIn">
+<arg>${Result}</arg>
+<arg>Incorrect username/password.</arg>
+<doc>Fails if objects are unequal after converting them to strings.</doc>
+<status status="PASS" start="2024-09-11T22:15:45.871052" elapsed="0.000000"/>
+</kw>
+<status status="PASS" start="2024-09-11T22:15:45.830234" elapsed="0.040818"/>
+</kw>
+<arg>username=!@@*</arg>
+<arg>password=learning</arg>
+<status status="PASS" start="2024-09-11T22:15:43.109897" elapsed="2.761155"/>
+</kw>
+<status status="PASS" start="2024-09-11T22:15:41.464583" elapsed="4.407719"/>
+</test>
+<test id="s1-s4-t4" name="Login with user 123 and password 1234" line="14">
+<kw name="Launch the browser and navigate to url" owner="Base" type="SETUP">
+<kw name="Create Webdriver" owner="SeleniumLibrary">
+<msg time="2024-09-11T22:15:45.873804" level="INFO">Creating an instance of the Chrome WebDriver.</msg>
+<arg>Chrome</arg>
+<arg>executable_path=/Users/drivers/chromedriver</arg>
+<doc>Creates an instance of Selenium WebDriver.</doc>
+<status status="PASS" start="2024-09-11T22:15:45.873804" elapsed="1.266519"/>
+</kw>
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2024-09-11T22:15:47.144590" level="INFO">Opening url 'https://rahulshettyacademy.com/loginpagePractise/'</msg>
+<arg>${url}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2024-09-11T22:15:47.140323" elapsed="0.400643"/>
+</kw>
+<status status="PASS" start="2024-09-11T22:15:45.873804" elapsed="1.668059"/>
+</kw>
+<kw name="Validate UnSuccessful Login">
+<kw name="Enter credentials" owner="LandingPage">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2024-09-11T22:15:47.552789" level="INFO">Typing text '123' into text field 'id=username'.</msg>
+<arg>id=username</arg>
+<arg>${username}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2024-09-11T22:15:47.550484" elapsed="0.348343"/>
+</kw>
+<kw name="Input Password" owner="SeleniumLibrary">
+<msg time="2024-09-11T22:15:47.898827" level="INFO">Typing password into text field 'id=password'.</msg>
+<msg time="2024-09-11T22:15:47.989614" level="INFO">Temporally setting log level to: NONE</msg>
+<arg>id=password</arg>
+<arg>${password}</arg>
+<doc>Types the given password into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2024-09-11T22:15:47.898827" elapsed="0.216954"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2024-09-11T22:15:48.115781" level="INFO">Clicking button 'id=signInBtn'.</msg>
+<arg>id=signInBtn</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2024-09-11T22:15:48.115781" elapsed="0.133509"/>
+</kw>
+<arg>${user_name}</arg>
+<arg>${invalid_password}</arg>
+<status status="PASS" start="2024-09-11T22:15:47.550484" elapsed="0.698806"/>
+</kw>
+<kw name="Wait Until Element Is Visible in the page" owner="LandingPage">
+<kw name="Wait Until element passed Is located in the page" owner="Base">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${page_locator}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2024-09-11T22:15:48.249290" elapsed="2.068816"/>
+</kw>
+<arg>${login_error_message}</arg>
+<status status="PASS" start="2024-09-11T22:15:48.249290" elapsed="2.068816"/>
+</kw>
+<status status="PASS" start="2024-09-11T22:15:48.249290" elapsed="2.068816"/>
+</kw>
+<kw name="Verify the error message is correct" owner="LandingPage">
+<kw name="Get Text" owner="SeleniumLibrary">
+<msg time="2024-09-11T22:15:50.356011" level="INFO">${Result} = Incorrect username/password.</msg>
+<var>${Result}</var>
+<arg>${login_error_message}</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="PASS" start="2024-09-11T22:15:50.318106" elapsed="0.037905"/>
+</kw>
+<kw name="Should Be Equal As Strings" owner="BuiltIn">
+<arg>${Result}</arg>
+<arg>Incorrect username/password.</arg>
+<doc>Fails if objects are unequal after converting them to strings.</doc>
+<status status="PASS" start="2024-09-11T22:15:50.356011" elapsed="0.000000"/>
+</kw>
+<status status="PASS" start="2024-09-11T22:15:50.318106" elapsed="0.037905"/>
+</kw>
+<arg>username=123</arg>
+<arg>password=1234</arg>
+<status status="PASS" start="2024-09-11T22:15:47.550484" elapsed="2.805527"/>
+</kw>
+<status status="PASS" start="2024-09-11T22:15:45.873804" elapsed="4.482207"/>
+</test>
+<test id="s1-s4-t5" name="Login with user 123 and password 123" line="14">
+<kw name="Launch the browser and navigate to url" owner="Base" type="SETUP">
+<kw name="Create Webdriver" owner="SeleniumLibrary">
+<msg time="2024-09-11T22:15:50.365170" level="INFO">Creating an instance of the Chrome WebDriver.</msg>
+<arg>Chrome</arg>
+<arg>executable_path=/Users/drivers/chromedriver</arg>
+<doc>Creates an instance of Selenium WebDriver.</doc>
+<status status="PASS" start="2024-09-11T22:15:50.364635" elapsed="1.385116"/>
+</kw>
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2024-09-11T22:15:51.750665" level="INFO">Opening url 'https://rahulshettyacademy.com/loginpagePractise/'</msg>
+<arg>${url}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2024-09-11T22:15:51.750262" elapsed="0.484860"/>
+</kw>
+<status status="PASS" start="2024-09-11T22:15:50.363896" elapsed="1.871226"/>
+</kw>
+<kw name="Validate UnSuccessful Login">
+<kw name="Enter credentials" owner="LandingPage">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2024-09-11T22:15:52.235122" level="INFO">Typing text '123' into text field 'id=username'.</msg>
+<arg>id=username</arg>
+<arg>${username}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2024-09-11T22:15:52.235122" elapsed="0.295474"/>
+</kw>
+<kw name="Input Password" owner="SeleniumLibrary">
+<msg time="2024-09-11T22:15:52.530596" level="INFO">Typing password into text field 'id=password'.</msg>
+<msg time="2024-09-11T22:15:52.623411" level="INFO">Temporally setting log level to: NONE</msg>
+<arg>id=password</arg>
+<arg>${password}</arg>
+<doc>Types the given password into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2024-09-11T22:15:52.530596" elapsed="0.252234"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2024-09-11T22:15:52.782830" level="INFO">Clicking button 'id=signInBtn'.</msg>
+<arg>id=signInBtn</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2024-09-11T22:15:52.782830" elapsed="0.183360"/>
+</kw>
+<arg>${user_name}</arg>
+<arg>${invalid_password}</arg>
+<status status="PASS" start="2024-09-11T22:15:52.235122" elapsed="0.731068"/>
+</kw>
+<kw name="Wait Until Element Is Visible in the page" owner="LandingPage">
+<kw name="Wait Until element passed Is located in the page" owner="Base">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${page_locator}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2024-09-11T22:15:52.970617" elapsed="2.143783"/>
+</kw>
+<arg>${login_error_message}</arg>
+<status status="PASS" start="2024-09-11T22:15:52.966190" elapsed="2.148210"/>
+</kw>
+<status status="PASS" start="2024-09-11T22:15:52.966190" elapsed="2.148210"/>
+</kw>
+<kw name="Verify the error message is correct" owner="LandingPage">
+<kw name="Get Text" owner="SeleniumLibrary">
+<msg time="2024-09-11T22:15:55.150999" level="INFO">${Result} = Incorrect username/password.</msg>
+<var>${Result}</var>
+<arg>${login_error_message}</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="PASS" start="2024-09-11T22:15:55.114400" elapsed="0.036599"/>
+</kw>
+<kw name="Should Be Equal As Strings" owner="BuiltIn">
+<arg>${Result}</arg>
+<arg>Incorrect username/password.</arg>
+<doc>Fails if objects are unequal after converting them to strings.</doc>
+<status status="PASS" start="2024-09-11T22:15:55.150999" elapsed="0.000000"/>
+</kw>
+<status status="PASS" start="2024-09-11T22:15:55.114400" elapsed="0.036599"/>
+</kw>
+<arg>username=123</arg>
+<arg>password=123</arg>
+<status status="PASS" start="2024-09-11T22:15:52.235122" elapsed="2.915877"/>
+</kw>
+<status status="PASS" start="2024-09-11T22:15:50.356011" elapsed="4.794988"/>
+</test>
+<doc>To validate the Login form</doc>
+<status status="PASS" start="2024-09-11T22:15:32.384259" elapsed="22.766740"/>
+</suite>
+<suite id="s1-s5" name="MultipleCards" source="C:\Users\Pravin Wakle\PycharmProjects\RobotFramework2.0\tests\MultipleCards.robot">
+<test id="s1-s5-t1" name="Validate Cards display in the shopping page" line="19">
+<kw name="Launch the specific browser" owner="Base" type="SETUP">
+<kw name="Create Webdriver" owner="SeleniumLibrary">
+<msg time="2024-09-11T22:15:55.197484" level="INFO">Creating an instance of the Chrome WebDriver.</msg>
+<arg>${browser_name}</arg>
+<arg>executable_path=../Resources/${browser_name}</arg>
+<doc>Creates an instance of Selenium WebDriver.</doc>
+<status status="PASS" start="2024-09-11T22:15:55.197484" elapsed="1.398362"/>
+</kw>
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2024-09-11T22:15:56.595846" level="INFO">Opening url 'https://rahulshettyacademy.com/loginpagePractise/'</msg>
+<arg>${url}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2024-09-11T22:15:56.595846" elapsed="0.491969"/>
+</kw>
+<status status="PASS" start="2024-09-11T22:15:55.197484" elapsed="1.891345"/>
+</kw>
+<kw name="Enter credentials" owner="LandingPage">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2024-09-11T22:15:57.089925" level="INFO">Typing text 'rahulshettyacademy' into text field 'id=username'.</msg>
+<arg>id=username</arg>
+<arg>${username}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2024-09-11T22:15:57.089925" elapsed="0.557122"/>
+</kw>
+<kw name="Input Password" owner="SeleniumLibrary">
+<msg time="2024-09-11T22:15:57.647047" level="INFO">Typing password into text field 'id=password'.</msg>
+<msg time="2024-09-11T22:15:57.748938" level="INFO">Temporally setting log level to: NONE</msg>
+<arg>id=password</arg>
+<arg>${password}</arg>
+<doc>Types the given password into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2024-09-11T22:15:57.647047" elapsed="0.310410"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2024-09-11T22:15:57.959468" level="INFO">Clicking button 'id=signInBtn'.</msg>
+<arg>id=signInBtn</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2024-09-11T22:15:57.959468" elapsed="0.141335"/>
+</kw>
+<arg>${user_name}</arg>
+<arg>${valid_password}</arg>
+<status status="PASS" start="2024-09-11T22:15:57.089925" elapsed="1.011944"/>
+</kw>
+<kw name="Wait Until Element Is Visible in the page" owner="ShopPage">
+<kw name="Wait Until element passed Is located in the page" owner="Base">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${page_locator}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2024-09-11T22:15:58.101869" elapsed="2.646208"/>
+</kw>
+<arg>${shop_page_load}</arg>
+<status status="PASS" start="2024-09-11T22:15:58.101869" elapsed="2.646208"/>
+</kw>
+<status status="PASS" start="2024-09-11T22:15:58.101869" elapsed="2.646208"/>
+</kw>
+<kw name="Verify Card titles in the page" owner="ShopPage">
+<kw name="Create List" owner="BuiltIn">
+<msg time="2024-09-11T22:16:00.748077" level="INFO">@{expectedList} = [ iphone X | Samsung Note 8 | Nokia Edge | Blackberry ]</msg>
+<var>@{expectedList}</var>
+<arg>iphone X</arg>
+<arg>Samsung Note 8</arg>
+<arg>Nokia Edge</arg>
+<arg>Blackberry</arg>
+<doc>Returns a list containing given items.</doc>
+<status status="PASS" start="2024-09-11T22:16:00.748077" elapsed="0.000000"/>
+</kw>
+<kw name="Get WebElements" owner="SeleniumLibrary">
+<msg time="2024-09-11T22:16:00.777540" level="INFO">${elements} = [&lt;selenium.webdriver.remote.webelement.WebElement (session="91d048373f2d394a013aef229df9dd3c", element="f.2AC1121BC9DC5A6EB438B04B0AEAD229.d.9ECE83850A44D4FC3D90DC54DFC0F2B3.e.280")&gt;, &lt;selenium.webdri...</msg>
+<var>${elements}</var>
+<arg>css:.card-title</arg>
+<doc>Returns a list of WebElement objects matching the ``locator``.</doc>
+<status status="PASS" start="2024-09-11T22:16:00.754091" elapsed="0.023449"/>
+</kw>
+<kw name="Create List" owner="BuiltIn">
+<msg time="2024-09-11T22:16:00.779074" level="INFO">@{actualList} = [ ]</msg>
+<var>@{actualList}</var>
+<doc>Returns a list containing given items.</doc>
+<status status="PASS" start="2024-09-11T22:16:00.779074" elapsed="0.000000"/>
+</kw>
+<for flavor="IN">
+<iter>
+<kw name="Log" owner="BuiltIn">
+<msg time="2024-09-11T22:16:00.804048" level="INFO">iphone X</msg>
+<arg>${element.text}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2024-09-11T22:16:00.781565" elapsed="0.022483"/>
+</kw>
+<kw name="Append To List" owner="Collections">
+<arg>${actualList}</arg>
+<arg>${element.text}</arg>
+<doc>Adds ``values`` to the end of ``list``.</doc>
+<status status="PASS" start="2024-09-11T22:16:00.804048" elapsed="0.016953"/>
+</kw>
+<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="91d048373f2d394a013aef229df9dd3c", element="f.2AC1121BC9DC5A6EB438B04B0AEAD229.d.9ECE83850A44D4FC3D90DC54DFC0F2B3.e.280")&gt;</var>
+<status status="PASS" start="2024-09-11T22:16:00.781565" elapsed="0.039436"/>
+</iter>
+<iter>
+<kw name="Log" owner="BuiltIn">
+<msg time="2024-09-11T22:16:00.836302" level="INFO">Samsung Note 8</msg>
+<arg>${element.text}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2024-09-11T22:16:00.821001" elapsed="0.015301"/>
+</kw>
+<kw name="Append To List" owner="Collections">
+<arg>${actualList}</arg>
+<arg>${element.text}</arg>
+<doc>Adds ``values`` to the end of ``list``.</doc>
+<status status="PASS" start="2024-09-11T22:16:00.836302" elapsed="0.016355"/>
+</kw>
+<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="91d048373f2d394a013aef229df9dd3c", element="f.2AC1121BC9DC5A6EB438B04B0AEAD229.d.9ECE83850A44D4FC3D90DC54DFC0F2B3.e.292")&gt;</var>
+<status status="PASS" start="2024-09-11T22:16:00.821001" elapsed="0.031656"/>
+</iter>
+<iter>
+<kw name="Log" owner="BuiltIn">
+<msg time="2024-09-11T22:16:00.879334" level="INFO">Nokia Edge</msg>
+<arg>${element.text}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2024-09-11T22:16:00.860677" elapsed="0.018657"/>
+</kw>
+<kw name="Append To List" owner="Collections">
+<arg>${actualList}</arg>
+<arg>${element.text}</arg>
+<doc>Adds ``values`` to the end of ``list``.</doc>
+<status status="PASS" start="2024-09-11T22:16:00.879334" elapsed="0.006197"/>
+</kw>
+<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="91d048373f2d394a013aef229df9dd3c", element="f.2AC1121BC9DC5A6EB438B04B0AEAD229.d.9ECE83850A44D4FC3D90DC54DFC0F2B3.e.304")&gt;</var>
+<status status="PASS" start="2024-09-11T22:16:00.860677" elapsed="0.024854"/>
+</iter>
+<iter>
+<kw name="Log" owner="BuiltIn">
+<msg time="2024-09-11T22:16:00.916079" level="INFO">Blackberry</msg>
+<arg>${element.text}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2024-09-11T22:16:00.885531" elapsed="0.030548"/>
+</kw>
+<kw name="Append To List" owner="Collections">
+<arg>${actualList}</arg>
+<arg>${element.text}</arg>
+<doc>Adds ``values`` to the end of ``list``.</doc>
+<status status="PASS" start="2024-09-11T22:16:00.916929" elapsed="0.012671"/>
+</kw>
+<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="91d048373f2d394a013aef229df9dd3c", element="f.2AC1121BC9DC5A6EB438B04B0AEAD229.d.9ECE83850A44D4FC3D90DC54DFC0F2B3.e.316")&gt;</var>
+<status status="PASS" start="2024-09-11T22:16:00.885531" elapsed="0.044069"/>
+</iter>
+<var>${element}</var>
+<value>@{elements}</value>
+<status status="PASS" start="2024-09-11T22:16:00.779074" elapsed="0.150526"/>
+</for>
+<kw name="Lists Should Be Equal" owner="Collections">
+<msg time="2024-09-11T22:16:00.929600" level="INFO">False</msg>
+<arg>${expectedList}</arg>
+<arg>${actualList}</arg>
+<doc>Fails if given lists are unequal.</doc>
+<status status="PASS" start="2024-09-11T22:16:00.929600" elapsed="0.000000"/>
+</kw>
+<status status="PASS" start="2024-09-11T22:16:00.748077" elapsed="0.181523"/>
+</kw>
+<kw name="Add Items To Cart And Checkout" owner="Shop">
+<msg time="2024-09-11T22:16:00.983573" level="INFO">Clicking button 'xpath:(//div[@class='card-footer']/button)[3]'.</msg>
+<msg time="2024-09-11T22:16:01.117475" level="INFO">Clicking button 'xpath:(//div[@class='card-footer']/button)[4]'.</msg>
+<msg time="2024-09-11T22:16:01.269825" level="INFO">Clicking link 'css:li.active a'.</msg>
+<arg>${listofProducts}</arg>
+<status status="PASS" start="2024-09-11T22:16:00.934853" elapsed="0.599641"/>
+</kw>
+<kw name="Verify items in the checkout page and proceed" owner="CheckoutPage">
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2024-09-11T22:16:01.535749" level="INFO">Clicking element 'css:.btn-success'.</msg>
+<arg>css:.btn-success</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2024-09-11T22:16:01.535749" elapsed="0.170611"/>
+</kw>
+<status status="PASS" start="2024-09-11T22:16:01.534494" elapsed="0.171866"/>
+</kw>
+<kw name="Enter the country" owner="CheckoutPage">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2024-09-11T22:16:01.718869" level="INFO">Typing text 'India' into text field 'country'.</msg>
+<arg>country</arg>
+<arg>${country_name}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2024-09-11T22:16:01.716821" elapsed="0.432458"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2024-09-11T22:16:12.152294" level="INFO">Slept 10 seconds.</msg>
+<arg>10</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2024-09-11T22:16:02.150951" elapsed="10.001343"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2024-09-11T22:16:12.153847" level="INFO">Clicking element 'xpath://a[text()='India']'.</msg>
+<arg>xpath://a[text()='${country_name}']</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2024-09-11T22:16:12.152294" elapsed="0.148272"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2024-09-11T22:16:12.300566" level="INFO">Clicking element 'css:.checkbox label'.</msg>
+<arg>css:.checkbox label</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2024-09-11T22:16:12.300566" elapsed="0.088328"/>
+</kw>
+<arg>${Country_name}</arg>
+<status status="PASS" start="2024-09-11T22:16:01.716244" elapsed="10.672650"/>
+</kw>
+<kw name="Purchase the product and confirm the purchase" owner="CheckoutPage">
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2024-09-11T22:16:12.395194" level="INFO">Clicking button 'css:.btn-success'.</msg>
+<arg>css:.btn-success</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2024-09-11T22:16:12.392851" elapsed="0.124747"/>
+</kw>
+<kw name="Page Should Contain" owner="SeleniumLibrary">
+<msg time="2024-09-11T22:16:12.562667" level="INFO">Current page contains text 'Success'.</msg>
+<arg>Success</arg>
+<doc>Verifies that current page contains ``text``.</doc>
+<status status="PASS" start="2024-09-11T22:16:12.517598" elapsed="0.045069"/>
+</kw>
+<status status="PASS" start="2024-09-11T22:16:12.392851" elapsed="0.169816"/>
+</kw>
+<status status="PASS" start="2024-09-11T22:15:55.178309" elapsed="17.398919"/>
+</test>
+<doc>To validate the Login form</doc>
+<status status="PASS" start="2024-09-11T22:15:55.150999" elapsed="17.426229"/>
+</suite>
+<status status="PASS" start="2024-09-11T22:14:57.185755" elapsed="75.391473"/>
+</suite>
+<statistics>
+<total>
+<stat pass="16" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+<stat pass="4" fail="0" skip="0">API</stat>
+<stat pass="1" fail="0" skip="0">smoke</stat>
+</tag>
+<suite>
+<stat pass="16" fail="0" skip="0" id="s1" name="Tests">Tests</stat>
+<stat pass="4" fail="0" skip="0" id="s1-s1" name="Api">Tests.Api</stat>
+<stat pass="3" fail="0" skip="0" id="s1-s2" name="Login">Tests.Login</stat>
+<stat pass="3" fail="0" skip="0" id="s1-s3" name="MultiLogin">Tests.MultiLogin</stat>
+<stat pass="5" fail="0" skip="0" id="s1-s4" name="MultiLoginExcel">Tests.MultiLoginExcel</stat>
+<stat pass="1" fail="0" skip="0" id="s1-s5" name="MultipleCards">Tests.MultipleCards</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>
